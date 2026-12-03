@@ -39,3 +39,8 @@ Related Documentation
 - `SOTN-001: OFC Control Loop Mathematical Description <https://sotn-001.lsst.io>`_
 - `ts_ofc documentation <https://ts-ofc.lsst.io>`_
 - `ts_config_mttcs repository <https://github.com/lsst-ts/ts_config_mttcs>`_
+
+References
+==========
+
+.. bibliography::
