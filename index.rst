@@ -10,11 +10,13 @@ Covariance Estimation for AOS Closed-Loop OFC
    characterizes the uncertainty of wavefront measurements and is used by the
    OFC ``StateEstimator`` to weight corrections during closed-loop operations.
 
-   Using on-sky stability test data from October--November 2025, we construct
-   both a full covariance matrix and an environment-clipped variant filtered
-   by seeing conditions.  The matrices are validated against simulated
-   covariances and exported in YAML format for integration with ``ts_ofc``
-   and ``ts_mtaos``.
+   Using on-sky stability test data from October--November 2025 (540 visits
+   in 14 blocks on 10 nights), we construct both a full covariance matrix and
+   an environment-clipped variant restricted to good seeing and one elevation
+   (357 visits).  The matrices are compared with a simulated, atmosphere-only
+   covariance and exported in YAML format for integration with ``ts_ofc``
+   and ``ts_mtaos``.  The measured and simulated matrices differ, and the
+   state estimates they produce differ as well.
 
    The companion notebook ``notebooks/covariance_estimation_analysis.ipynb``
    contains the detailed analysis and can be used to regenerate the results.

@@ -12,14 +12,16 @@ and mirror bending modes -- from wavefront Zernike coefficients measured by
 the four corner wavefront sensors (R00, R04, R40, R44).  By default, the
 estimator assumes uniform measurement noise.  Providing an explicit noise
 covariance matrix allows the estimator to weight each Zernike mode and each
-corner sensor according to its actual measurement uncertainty, improving the
-accuracy and stability of closed-loop corrections.
+corner sensor according to its actual measurement uncertainty, and to account
+for noise that is shared between sensors or between Zernikes.  Whether this
+improves the closed-loop corrections is what the covariance is being measured
+for; it is not tested in this technote.
 
 This technote documents:
 
 1. The construction of a noise covariance matrix from on-sky stability test data
-2. Comparison of DOF state estimates using measured vs simulated covariance
-3. The effect of environment-clipped covariances (filtered by seeing conditions)
+2. Comparison of DOF state estimates with no covariance, a simulated covariance and the measured one
+3. The effect of environment-clipped covariances (filtered by seeing and elevation)
 4. The YAML export format for integration with ``ts_ofc`` / ``ts_mtaos``
 
 The detailed computations are in the companion notebook

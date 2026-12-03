@@ -25,18 +25,23 @@ sensors reveal common-mode vs local behavior.
    Full correlation matrix across all (corner, Zernike) combinations.
    The block structure reflects corner groupings.
 
-Variance Comparison: Simulated vs Measured
-------------------------------------------
+Correlation Structure: Simulated vs Measured
+--------------------------------------------
 
-Per-corner, per-Zernike diagonal variance comparison between the simulated
-covariance (in nm^2) and measured covariance (in um^2, converted to nm^2).
+Correlation matrices of the simulated and the measured covariance for the
+Zernikes shown (Z4--Z15 and Z22), four corners.
 
 .. figure:: /_static/A03_variance_comparison.png
-   :alt: Variance comparison
+   :alt: Simulated and measured correlation matrices
    :width: 100%
 
-   Diagonal variance comparison.  The simulated covariance was computed at
-   770nm wavelength; measured values are in um (OPD length units).
+   Simulated (left) and measured (right) correlation matrices.  In the
+   simulation the same Zernike is strongly correlated between any two
+   corners (the bright diagonals of the off-diagonal blocks).  On sky that
+   correlation is weaker and differs from Zernike to Zernike, and the
+   correlations between different Zernikes of one corner (for example
+   Z11 with Z14 and Z22) are stronger.  The simulation was computed at
+   770 nm.
 
 Correlation Structure by Blur Bin
 ---------------------------------
@@ -49,17 +54,19 @@ showing how correlation structure changes with seeing conditions.
    :width: 100%
 
    Correlation matrices for different blur bins compared to the simulated
-   reference.  Worse seeing (higher blur) shows increased decorrelation.
+   reference.
 
 Per-Blur-Bin DOF Distributions
 ------------------------------
 
-Complete set of DOF distributions for all blur-bin clipped covariance
-variants (including those that may be non-PSD).
+DOF distributions for the unclipped covariance and the per-blur-bin clipped
+variants, for the same 40 visits as in the main text.  The bin
+1.25 < blur <= 1.5 (76 visits) is included although its matrix is singular;
+the bin blur > 1.5 (31 visits) is left out.
 
 .. figure:: /_static/A05_dof_all_blur_bins.png
    :alt: DOF distributions all blur bins
    :width: 100%
 
-   Corner-style overlay including all per-blur-bin variants.  Some variants
-   may be excluded if their covariance matrix is not positive semi-definite.
+   Corner-style overlay of Cov=False, the unclipped covariance and the
+   per-blur-bin variants.

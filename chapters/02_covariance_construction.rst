@@ -8,8 +8,12 @@ Data Collection
 ---------------
 
 LSSTCam corner wavefront sensor Zernike coefficients (Z4--Z26, four corners:
-R00, R04, R40, R44) are fetched from the Butler and ConsDB across multiple
-stability test nights from October--November 2025.
+R00, R04, R40, R44) are read from the Butler (``zernikesOCS`` of the dataset
+``aggregateZernikesAvg``, in µm), and the observing conditions of the same
+visits from ConsDB.  The data are 14 stability blocks taken on 10 nights
+between 22 October and 9 November 2025: about 39 consecutive visits per block
+at one pointing with the optics left alone, 540 visits in total.  Z20 and Z21
+are not estimated by the wavefront pipeline and are zero in the tables.
 
 .. figure:: /_static/01_stability_nights_overview.png
    :alt: Overview of stability test nights
@@ -30,8 +34,8 @@ Detrending
 
 Before computing the covariance, Zernike time series are detrended to remove
 slow drifts (e.g., thermal evolution, tracking errors) that would inflate
-variance estimates.  A rolling median filter is applied to each coefficient
-independently.
+variance estimates.  A straight line is fitted to each coefficient over each
+stability block and subtracted (``detrend_block`` in the notebook).
 
 .. figure:: /_static/03_detrending_comparison.png
    :alt: Detrending comparison
@@ -80,9 +84,11 @@ Description <https://sotn-001.lsst.io>`_, Section 2.2.
    :alt: Cumulative covariance tracking
    :width: 100%
 
-   Cumulative covariance matrix built from all stability blocks.  The block
-   structure reflects the four corner sensors, with each block showing
-   Zernike-to-Zernike correlations within and across corners.
+   Convergence of the covariance as stability blocks are added: norm of the
+   difference between the covariance of the first *n* blocks and the
+   covariance of all 14, for the detrended and the trended (raw) Zernikes.
+   The detrended covariance approaches its final value steadily; the trended
+   one is dominated by block-to-block offsets.
 
 Remapping to the OFC Target Grid
 --------------------------------
@@ -90,9 +96,10 @@ Remapping to the OFC Target Grid
 The measured covariance (Z4--Z26, 23 modes) is remapped to the OFC target
 range (Z4--Z28, 25 modes).  Missing modes (Z27, Z28) and zero-valued modes
 (Z20, Z21, which are not measured by the wavefront sensors) are assigned
-diagonal variance = 1 and off-diagonal covariance = 0.  This ensures the
-matrix is invertible without affecting the state estimates for the truncated
-modes.
+diagonal variance = 1 µm² and off-diagonal covariance = 0.  This keeps the
+matrix invertible.  A variance of 1 µm² is about 20 to 10⁴ times the measured
+variances, so these terms carry almost no weight if they are selected in the
+estimator; they are placeholders, not measurements.
 
 Corner-Order Canonicalization
 -----------------------------
@@ -129,7 +136,7 @@ Example header::
    ---
     # Measurement noise covariance matrix (environment-clipped).
     # Clipping: donut_blur_fwhm <= 1.25 and 55 < altitude < 65
-    # data_points = 142 (number of data points used to build this matrix)
+    # data_points = 357 (number of data points used to build this matrix)
     # Dimensions: (25*4,25*4) = (100,100). From j_min = 4 to j_max = 28.
     # Corner order: ['R00', 'R04', 'R40', 'R44'] (canonical ts_ofc)
     #
@@ -146,7 +153,7 @@ Example header::
     #
     # Night -> Sequence ranges (after clipping):
     # 20251022 : 206-244
-    # 20251023 : 156-194, 242-280
+    # 20251023 : 156-171, 174-180, 182-184, 186, 188, 192-193, 242-260, 262-280
     # ...
 
 Each subsequent line is a YAML array ``- [v0, v1, ..., v99]`` representing
