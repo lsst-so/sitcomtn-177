@@ -56,17 +56,38 @@ showing how correlation structure changes with seeing conditions.
    Correlation matrices for different blur bins compared to the simulated
    reference.
 
-Per-Blur-Bin DOF Distributions
-------------------------------
+First Look at DOF State Estimates
+---------------------------------
 
-DOF distributions for the unclipped covariance and the per-blur-bin clipped
-variants, for the same 40 visits as in the main text.  The bin
-1.25 < blur <= 1.5 (76 visits) is included although its matrix is singular;
-the bin blur > 1.5 (31 visits) is left out.
+The main notebook computes DOF state estimates with ``StateEstimator.dof_state()``
+for the 40 exposures of one stability block (9 November 2025, sequences
+144--183), for the 22 degrees of freedom ``0-9,10-16,30-34`` (both hexapods,
+M1M3 bending modes 1--7 and M2 bending modes 1--5), under different noise
+covariances.
+
+These figures are not a validation.  The block is one of the 14 the measured
+covariance was built from, it is a single block at one pointing, and the
+corner order of the simulated file is an assumption.
+
+.. figure:: /_static/07_dof_distributions_comparison.png
+   :alt: DOF state distributions
+   :width: 100%
+
+   Per-DOF state distributions for the 40 exposures with no covariance
+   (Cov=False), the simulated covariance and the measured covariance from
+   all visits.
+
+.. figure:: /_static/09_dof_clipped_overlay.png
+   :alt: DOF states with clipped covariances
+   :width: 100%
+
+   Corner-style overlay of the first 10 DOFs with no covariance, the
+   unclipped covariance and the aggregate clipped covariance.
 
 .. figure:: /_static/A05_dof_all_blur_bins.png
    :alt: DOF distributions all blur bins
    :width: 100%
 
-   Corner-style overlay of Cov=False, the unclipped covariance and the
-   per-blur-bin variants.
+   The same with the per-blur-bin variants in place of the aggregate one.
+   The bin 1.25 < blur <= 1.5 (76 visits) is included although its matrix is
+   singular; the bin blur > 1.5 (31 visits) is left out.

@@ -10,17 +10,19 @@ Covariance Estimation for AOS Closed-Loop OFC
 SITCOMTN-177
 ============
 
-This technote documents the estimation and validation of a new covariance
-matrix for use in the Optical Feedback Control (OFC) system of the Vera C.
-Rubin Observatory Active Optics System (AOS). The covariance matrix
-characterizes the uncertainty of wavefront measurements and is used by the
-OFC to weight corrections during closed-loop operations. The analysis
-explores multiple stability conditions and evaluates the impact of the
-updated covariance on OFC performance.
+This technote documents how a noise covariance matrix of the corner
+wavefront sensor Zernikes was measured from on-sky stability test data for
+the Optical Feedback Control (OFC) system of the Vera C. Rubin Observatory
+Active Optics System (AOS): data, detrending, construction,
+environment-clipped variants, what the matrices contain and how they compare
+with a simulated covariance.  The matrices are provided in YAML format.
+Whether the covariance improves the closed loop is not evaluated here; that
+validation is a separate study.
 
-The companion Python package (``lsst.sitcom.tn177``) provides reusable
-utilities for covariance computation and OFC integration, while the
-notebooks in the ``notebooks/`` directory contain the detailed analysis.
+The notebooks in the ``notebooks/`` directory contain the analysis, and the
+exported matrices are in ``notebooks/covariance_state_estimation/``.  The
+simulated covariance ``covM86.mat`` (provided by Bo Xin) is in ``notebooks/``.  The
+Python package (``lsst.sitcom.tn177``) is an empty placeholder.
 
 For further context, see `ts_ofc <https://github.com/lsst-ts/ts_ofc>`_ and
 `ts_mtaos <https://github.com/lsst-ts/ts_mtaos>`_.

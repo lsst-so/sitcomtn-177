@@ -11,16 +11,29 @@ LSSTCam corner wavefront sensor Zernike coefficients (Z4--Z26, four corners:
 R00, R04, R40, R44) are read from the Butler (``zernikesOCS`` of the dataset
 ``aggregateZernikesAvg``, in µm), and the observing conditions of the same
 visits from ConsDB.  The data are 14 stability blocks taken on 10 nights
-between 22 October and 9 November 2025: about 39 consecutive visits per block
-at one pointing with the optics left alone, 540 visits in total.  Z20 and Z21
-are not estimated by the wavefront pipeline and are zero in the tables.
+between 22 October and 9 November 2025 (``observation_reason =
+aos_stability_test``): about 39 consecutive exposures per block at one
+pointing with the optics left alone.  The blocks contain 546 exposures, of
+which 540 have Zernikes for the four corners and are used.  Z20 and Z21 are
+not estimated by the wavefront pipeline and are zero in the tables.
+
+All blocks were taken with the camera rotator within 0.5 degrees of 0.
+Twelve are at an elevation of 60 degrees, one at 45 and one at 68 degrees.
+Eight are in r, five in i and one in y.
+
+The Zernikes were read in January 2026 from the summit Butler
+(``makeDefaultButler("LSSTCam")``) and cached; the cache is what every later
+step uses.  The collection and the version of the wavefront estimation
+pipeline that produced them are not recorded in the cache.
 
 .. figure:: /_static/01_stability_nights_overview.png
    :alt: Overview of stability test nights
    :width: 100%
 
-   Overview of the stability test nights used for covariance estimation,
-   showing the available data blocks and sequence ranges.
+   Overview of the stability test exposures from ConsDB: number of
+   exposures per band and night, elevation (``altitude``) and camera rotator
+   angle of each block, and DIMM seeing, donut blur, wind speed and AOS FWHM
+   along the sequence of exposures.
 
 .. figure:: /_static/02_seeing_aos_metrics.png
    :alt: Seeing and AOS metrics
