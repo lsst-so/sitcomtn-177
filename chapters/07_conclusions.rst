@@ -16,12 +16,18 @@ Summary
    measured noise is 2 to 9 times larger and much less shared between
    corners.
 
-4. **Two matrices are provided.**  One from all visits and one restricted to
+4. **It differs from the covariance of single full-array-mode donut
+   pairs.**  Three couplings between Zernikes of the same azimuthal order
+   are the same in both.  The corner-sensor noise per visit is up to 2.6
+   times larger for Z4--Z15, and the correlations that involve Z11, Z14,
+   Z22 and Z26 differ.
+
+5. **Two matrices are provided.**  One from all visits and one restricted to
    donut blur <= 1.25 arcsec at an elevation of 60 degrees (357 visits).
    They are close to each other.  Narrower condition bins do not have enough
    visits.
 
-5. **Not covered.**  Whether to use the covariance in the loop, and which
+6. **Not covered.**  Whether to use the covariance in the loop, and which
    matrix, is left to the validation study.
 
 Future Work
@@ -32,6 +38,9 @@ Future Work
 - **More stability data**: at other rotator angles and elevations, and with
   the current wavefront pipeline; more visits also allow narrower condition
   bins.
+
+- **Comparison between corners with FAM data**: with the covariance over
+  visits of FAM donuts pooled at the four corner positions.
 
 - **Record the provenance**: Butler collection and pipeline version of the
   Zernikes, stored with the cache.

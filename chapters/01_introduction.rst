@@ -23,7 +23,8 @@ This technote documents:
 1. The construction of a noise covariance matrix from on-sky stability test
    data
 2. What the matrix contains, and how it compares with a simulated,
-   atmosphere-only covariance
+   atmosphere-only covariance and with a covariance measured from
+   full-array-mode donuts
 3. Environment-clipped variants (filtered by seeing and elevation)
 4. The YAML files and how ``ts_ofc`` reads them
 

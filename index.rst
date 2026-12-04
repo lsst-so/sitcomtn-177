@@ -15,8 +15,9 @@ Covariance Estimation for AOS Closed-Loop OFC
    in 14 blocks on 10 nights), we build a covariance matrix from all visits
    and an environment-clipped variant restricted to good seeing and one
    elevation (357 visits).  We describe what the matrices contain, compare
-   them with a simulated, atmosphere-only covariance, and provide them in
-   YAML format for ``ts_ofc`` and ``ts_mtaos``.
+   them with a simulated, atmosphere-only covariance and with a covariance
+   measured from full-array-mode donuts, and provide them in YAML format for
+   ``ts_ofc`` and ``ts_mtaos``.
 
    Whether the covariance improves the state estimate and the closed loop is
    not evaluated here.  That validation is a separate study.
