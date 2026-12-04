@@ -92,10 +92,19 @@ atmosphere only: no sensor noise, no error of the wavefront estimation and no
 telescope.
 
 The simulated file does not record which of its four blocks is which
-corner.  The main notebook assumes that they are in the order
-[R00, R40, R04, R44] and rearranges them to the canonical order.  The
+corner.  The integrated model of the same author
+(`bxin/IM <https://github.com/bxin/IM>`_) loads this matrix and applies it to
+its four corner field points in the order [R44, R04, R00, R40], which is
+therefore the most likely order.  The main notebook assumed
+[R00, R40, R04, R44] when it rearranged the blocks to the canonical order for
+the figure below.
+
+The assignment matters little, because the simulated matrix is nearly the
+same for every corner: its four diagonal blocks differ from their mean by
+8 to 16 %, and the correlation of the same Zernike between two blocks,
+averaged over the Zernikes, is 0.75 to 0.79 for all six pairs.  The
 quantities compared below are averages over corners and over pairs of
-corners, which do not depend on that assumption.
+corners, which do not depend on the assignment at all.
 
 .. figure:: /_static/06_sim_vs_meas_covariance.png
    :alt: Simulated vs measured covariance

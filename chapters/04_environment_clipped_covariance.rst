@@ -7,9 +7,11 @@ visits, selected by observing conditions.
 Motivation
 ----------
 
-The measurement noise depends on observing conditions.  A covariance matrix
-built from a specific range of conditions may better represent the noise
-expected in similar future observations, at the cost of using fewer visits.
+The measurement noise may depend on observing conditions.  A covariance
+matrix built from a specific range of conditions could then better represent
+the noise expected in similar future observations, at the cost of using
+fewer visits.  This chapter builds such matrices; it does not measure how
+the noise changes with conditions.
 
 Clipping Criteria
 -----------------

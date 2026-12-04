@@ -67,7 +67,8 @@ covariances.
 
 These figures are not a validation.  The block is one of the 14 the measured
 covariance was built from, it is a single block at one pointing, and the
-corner order of the simulated file is an assumption.
+simulated matrix was used with an assumed corner order ([R00, R40, R04, R44])
+that is probably not the one of the file.
 
 .. figure:: /_static/07_dof_distributions_comparison.png
    :alt: DOF state distributions
