@@ -18,8 +18,8 @@ Both follow the layout of ``default_noise_covariance.yaml`` in
 ``ts_config_mttcs``:
 
 - 100 × 100, in µm²
-- blocked by corner sensor in the order [R00, R04, R40, R44], with 25
-  Zernikes (Z4--Z28) per corner
+- blocked by corner sensor in the canonical order [R00, R04, R40, R44],
+  with 25 Zernikes (Z4--Z28) per corner
 - Z20, Z21, Z27 and Z28 are placeholders: variance 1 µm² and no covariance
 
 How ``ts_ofc`` Reads a Covariance
@@ -49,8 +49,9 @@ Things to Check Before Use
   terms enter with a variance of 1 µm², about 20 to 10⁴ times the measured
   variances, and so with almost no weight.  If the wavefront pipeline now
   provides them, they need a measured covariance instead.
-- **Sensor order.**  The blocks are in the order [R00, R04, R40, R44].  The
-  order in which the sensors reach the estimator must be the same.
+- **Sensor order.**  The blocks are in the canonical order
+  [R00, R04, R40, R44].  The sensors must reach the estimator in this same
+  order.
 - **Wavefront pipeline.**  The matrices describe the Zernikes produced by
   the pipeline that ran in October--November 2025.  A covariance is only
   meaningful for the pipeline that produces the Zernikes it is applied to.

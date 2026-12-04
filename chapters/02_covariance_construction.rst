@@ -114,20 +114,29 @@ matrix invertible.  A variance of 1 µm² is about 20 to 10⁴ times the measure
 variances, so these terms carry almost no weight if they are selected in the
 estimator; they are placeholders, not measurements.
 
-Corner-Order Canonicalization
------------------------------
+Corner Order
+------------
 
-The covariance matrix is permuted from the historical data order
-[R00, R40, R04, R44] to the ``ts_ofc`` canonical order [R00, R04, R40, R44].
-This step is critical for compatibility with the ``StateEstimator``.
+The ``StateEstimator`` applies the covariance block by block, in the order
+of the sensors it is given: the *i*-th block of the matrix is used for the
+*i*-th sensor.  The matrix therefore has to follow the order in which the
+corner sensors reach the estimator.
+
+The matrices are built in the order [R00, R04, R40, R44].  This is the order
+of the corner sensors in the OFC configuration (``sample_points`` and
+``sensor_ids_to_names`` in ``ts_config_mttcs``; increasing detector number
+191, 195, 199, 203) and the order in which the notebook passes them to the
+estimator.  It is called the canonical order in this technote and in the
+headers of the YAML files.
 
 .. figure:: /_static/05_covariance_matrix_canonical.png
    :alt: Remapped covariance matrix
    :width: 100%
 
-   The final covariance matrix ``C_new`` in canonical corner order.
-   The 4x4 block structure (one block per corner pair) is visible, with
-   each block containing 25x25 Zernike covariances.
+   The final covariance matrix ``C_new`` in the canonical corner order
+   [R00, R04, R40, R44].  The 4x4 block structure (one block per pair of
+   corners) is visible, with each block containing 25x25 Zernike
+   covariances.
 
 YAML Export Format
 ------------------

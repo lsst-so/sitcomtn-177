@@ -91,17 +91,18 @@ exposures through simulated Kolmogorov turbulence.  It contains the
 atmosphere only: no sensor noise, no error of the wavefront estimation and no
 telescope.
 
-The file does not record which of its four blocks is which corner.  The main
-notebook assumes the order [R00, R40, R04, R44].  The quantities compared
-below are averages over corners and over pairs of corners, which do not
-depend on that assumption.
+The simulated file does not record which of its four blocks is which
+corner.  The main notebook assumes that they are in the order
+[R00, R40, R04, R44] and rearranges them to the canonical order.  The
+quantities compared below are averages over corners and over pairs of
+corners, which do not depend on that assumption.
 
 .. figure:: /_static/06_sim_vs_meas_covariance.png
    :alt: Simulated vs measured covariance
    :width: 100%
 
    Simulated (left) and measured (right) covariance matrices on the same
-   color scale, both remapped to Z4--Z28 in ``ts_ofc`` corner order.  The
+   color scale, both remapped to Z4--Z28 in the canonical corner order.  The
    dark squares at the end of each block are the placeholders for terms a
    matrix does not have (Z23--Z28 for the simulated one).
 
