@@ -147,8 +147,8 @@ The two matrices differ in three ways:
    against 1.1e4 for the measured one on the same Zernikes.
 
 These differences are expected in kind, since the simulation leaves out the
-sensors, the wavefront estimation and the telescope.  What they imply for
-the state estimate is part of the validation study.
+sensors, the wavefront estimation and the telescope.  What they do in the
+state estimate is shown in :ref:`validation`.
 
 Comparison with a Covariance from Full-Array-Mode Donuts
 --------------------------------------------------------
@@ -168,6 +168,29 @@ plane is out of focus:
 - the covariance is that of the single donut pairs about the intrinsic
   wavefront, for the pairs at the field radius of the corner sensors
   (1.52--1.75 degrees).
+
+In more detail, each Zernike of the pupil is fitted over the field of a
+visit with the first six Zernike polynomials of the field position
+(a constant, two tilts, a defocus and two astigmatisms, on a disk of radius
+1.8 degrees).  The fitted coefficients are projected onto what 34
+combinations of the 50 optical degrees of freedom can produce, and that
+part is evaluated at the position of each donut pair and subtracted.  The
+intrinsic wavefront is the median of the remainder over the visits, on a
+grid of 73 × 73 cells covering ±1.8 degrees; the fit and the median are
+iterated three times, starting from the optical model.  The residual of
+donut pair :math:`d` of visit :math:`v`, at field position
+:math:`\boldsymbol{\theta}_d`, is
+
+.. math::
+
+   \mathbf{r}_d = \mathbf{z}_d - \mathbf{c}_v(\boldsymbol{\theta}_d)
+   - \mathbf{w}(\boldsymbol{\theta}_d)
+
+where :math:`\mathbf{z}_d` are the measured Zernikes of the pair,
+:math:`\mathbf{c}_v` is the part of visit :math:`v` that the optics can
+produce and :math:`\mathbf{w}` is the intrinsic wavefront, interpolated
+linearly on its grid.  The covariance is that of :math:`\mathbf{r}_d` over
+the donut pairs.
 
 The file ``intrinsic_cov_edge.parquet`` (provided by Aaron Roodman; in
 ``notebooks/``) holds this covariance for the i band with the rotator within
@@ -306,13 +329,21 @@ degrees wide in azimuth (the regions of the ``wfs_mimic`` step of the same
 study).  Neighbouring regions are 2.4 degrees apart and opposite ones 3.3
 degrees, against 2.4 and 3.4 degrees for the corner sensors.
 
+.. figure:: /_static/C08_corner_sensors_and_fam_regions.png
+   :alt: Positions of the corner sensors and of the FAM regions in the field
+   :width: 60%
+
+   The corner wavefront sensors and the four FAM regions in the field.  The
+   regions are named by their azimuth from the +x field axis.
+
 The table ``notebooks/fam_region_residuals.csv`` holds these medians for the
 five rotator angles of the build taken in March 2026: 191 visits on four
-nights (15, 16, 17 and 24 March), with 13 donut pairs per region on median.
+nights (15, 16, 17 and 24 March), with 13 donut pairs per region on median
+(3 to 21; a visit is used when each region has at least 3).
 The rebuilt residual reproduces ``intrinsic_cov_edge.parquet`` to rounding
 in each of the five rotator bins.
 
-.. figure:: /_static/C08_sensor_vs_fam_region_between_positions.png
+.. figure:: /_static/C09_sensor_vs_fam_region_between_positions.png
    :alt: Correlation of the same Zernike between two positions, corner sensors and FAM regions
    :width: 100%
 
@@ -351,5 +382,32 @@ optical state in the second, which is consistent with the corner sensors
 having more noise in Z4--Z15 and sharing Z5, Z6, Z9, Z10 and Z15 between
 corners while the FAM regions do not.  Neither data set tells whether that
 shared part is the atmosphere of one exposure or a change of the optics.
-Which definition the state estimator should be given, and how either matrix
-performs in it, is part of the validation study.
+Which definition the state estimator should be given is a question for the
+validation study; a first test of each matrix in the estimator is in
+:ref:`validation`.
+
+A Matrix of the Same Study That Is Not a Noise Covariance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The same study has an 84 × 84 matrix of its own for these four regions,
+``wfs_mimic_cov84.parquet``, written by its ``wfs_mimic`` step from 889 FAM
+images at five rotator angles.  It mimics four wavefront sensors at the
+field edge, and it uses a different deviation: the median Zernikes of each
+region minus the intrinsic wavefront, **without** removing the part of each
+visit that the optics can produce.  It therefore contains the optical state of each visit in addition
+to the noise:
+
+- 765 nm per region (21 Zernikes in quadrature), against 157 nm for the
+  residual of the previous section;
+- 499 nm in focus (Z4) alone, correlated at 0.95 between regions;
+- a mean correlation of the same Zernike between two regions of 0.65,
+  against 0.16 for the residual of the previous section.
+
+A state estimator given this matrix is told that most of what the sensors
+see is noise common to the field, when it is the state the estimator is
+there to measure.  It is not a noise covariance and should not be used as
+one; in the first test of :ref:`validation` it makes the state estimate 2.4
+times noisier than no covariance at all.  The matrix compared in this
+chapter is the one of the previous section, built here from the residual
+that has the optical state removed.  ``wfs_mimic_cov84.parquet`` is not in
+the repository of this technote.

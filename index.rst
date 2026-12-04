@@ -19,8 +19,12 @@ Covariance Estimation for AOS Closed-Loop OFC
    measured from full-array-mode donuts, and provide them in YAML format for
    ``ts_ofc`` and ``ts_mtaos``.
 
-   Whether the covariance improves the state estimate and the closed loop is
-   not evaluated here.  That validation is a separate study.
+   A first test in the state estimator is reported: on nights other than
+   those a matrix was built from, a measured covariance lowers the wavefront
+   noise of one state estimate by 8 to 20 %, and the gain comes from the
+   terms between the Zernikes of one sensor.  Five matrices are recommended
+   for the closed-loop tests.  Whether a covariance improves the closed loop
+   is not evaluated here; that validation is a separate study.
 
 .. include:: chapters/01_introduction.rst
 

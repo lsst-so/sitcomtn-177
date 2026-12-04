@@ -15,16 +15,21 @@ wavefront sensor Zernikes was measured from on-sky stability test data for
 the Optical Feedback Control (OFC) system of the Vera C. Rubin Observatory
 Active Optics System (AOS): data, detrending, construction,
 environment-clipped variants, what the matrices contain and how they compare
-with a simulated covariance.  The matrices are provided in YAML format.
-Whether the covariance improves the closed loop is not evaluated here; that
-validation is a separate study.
+with a simulated covariance and with covariances from full-array-mode
+donuts.  The matrices are provided in YAML format.  A first test of the
+matrices in the state estimator and the matrices recommended for the
+closed-loop tests are given; whether a covariance improves the closed loop
+is not evaluated here, that validation is a separate study.
 
 The notebooks in the ``notebooks/`` directory contain the analysis, and the
 exported matrices are in ``notebooks/covariance_state_estimation/``.  The
 simulated covariance ``covM86.mat`` (provided by Bo Xin) and the covariance of
 full-array-mode donut pairs ``intrinsic_cov_edge.parquet`` (provided by Aaron
 Roodman) are in ``notebooks/``, with ``fam_region_residuals.csv``, derived
-from the products of his study.  The
+from the products of his study.  ``covariance_matrix_contents.ipynb`` also
+writes three matrices for the validation tests into
+``notebooks/covariance_state_estimation/`` (the clipped matrix without the
+terms between corners, and the two full-array-mode matrices).  The
 Python package (``lsst.sitcom.tn177``) is an empty placeholder.
 
 For further context, see `ts_ofc <https://github.com/lsst-ts/ts_ofc>`_ and

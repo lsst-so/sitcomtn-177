@@ -14,7 +14,26 @@ this technote under ``notebooks/covariance_state_estimation/``:
    aggregate clipped covariance built from 357 visits (donut blur
    <= 1.25 arcsec, altitude 55--65 degrees).
 
-Both follow the layout of ``default_noise_covariance.yaml`` in
+Three more matrices are provided in the same folder and layout for the
+tests of :ref:`validation`.  They are written by
+``notebooks/covariance_matrix_contents.ipynb``:
+
+3. :download:`onsky_stability_covariance_clipped_within_corners.yaml </notebooks/covariance_state_estimation/onsky_stability_covariance_clipped_within_corners.yaml>`:
+   the clipped matrix with every term between two different corners set to
+   zero.
+
+4. :download:`fam_donut_pairs_covariance_same_block.yaml </notebooks/covariance_state_estimation/fam_donut_pairs_covariance_same_block.yaml>`:
+   the covariance of single FAM donut pairs (``intrinsic_cov_edge.parquet``)
+   as the same block at every corner, with nothing between corners.
+
+5. :download:`fam_regions_covariance.yaml </notebooks/covariance_state_estimation/fam_regions_covariance.yaml>`:
+   the covariance of the FAM regions over 191 visits.  The regions are on
+   the field axes and the corner sensors on the diagonals, so each corner
+   has two nearest regions; the file gives R00, R04, R40 and R44 the
+   regions at azimuth 180, 90, 270 and 0 degrees (45 degrees before each
+   corner).  The other choice gives the same result in the first test.
+
+All five follow the layout of ``default_noise_covariance.yaml`` in
 ``ts_config_mttcs``:
 
 - 100 × 100, in µm²

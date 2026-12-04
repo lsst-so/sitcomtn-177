@@ -27,10 +27,12 @@ This technote documents:
    full-array-mode donuts
 3. Environment-clipped variants (filtered by seeing and elevation)
 4. The YAML files and how ``ts_ofc`` reads them
+5. A first test of the matrices in the state estimator, and the matrices
+   recommended for the closed-loop tests
 
-It does not evaluate whether using the covariance improves the state
-estimate or the closed loop.  That is the subject of a separate validation
-study, outlined in :ref:`validation`.
+It does not evaluate whether using a covariance improves the closed loop.
+That is the subject of a separate validation study; :ref:`validation` gives
+its first results and its open questions.
 
 The computations are in two companion notebooks:
 

@@ -30,13 +30,31 @@ Summary
    They are close to each other.  Narrower condition bins do not have enough
    visits.
 
-6. **Not covered.**  Whether to use the covariance in the loop, and which
+6. **In a first test, a covariance lowers the noise of one state estimate,
+   and the gain is in the terms between the Zernikes of one sensor.**  On
+   nights other than those it was built from, the clipped matrix gives 0.92
+   of the no-covariance noise, and 0.81 with its terms between corners set
+   to zero.  The covariance of single FAM donut pairs, from other data,
+   gives 0.88.  The variances alone make the estimate noisier.
+
+7. **One matrix of the FAM study is not a noise covariance.**
+   ``wfs_mimic_cov84.parquet`` keeps the optical state of each visit and
+   makes the estimate 2.4 times noisier; the simulated matrix makes it 4
+   to 6 times noisier.
+
+8. **Five runs are recommended for the closed-loop tests** (see
+   :ref:`validation`): no covariance, the clipped matrix, the clipped
+   matrix without the terms between corners, the FAM donut pairs as the
+   same block at every corner, and the FAM regions.
+
+9. **Not covered.**  Whether to use a covariance in the loop, and which
    matrix, is left to the validation study.
 
 Future Work
 -----------
 
-- **Validation**: the study outlined in :ref:`validation`.
+- **Validation**: the closed-loop tests and the questions listed in
+  :ref:`validation`.
 
 - **More stability data**: at other rotator angles and elevations, and with
   the current wavefront pipeline; more visits also allow narrower condition
