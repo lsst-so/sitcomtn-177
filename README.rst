@@ -23,7 +23,8 @@ The notebooks in the ``notebooks/`` directory contain the analysis, and the
 exported matrices are in ``notebooks/covariance_state_estimation/``.  The
 simulated covariance ``covM86.mat`` (provided by Bo Xin) and the covariance of
 full-array-mode donut pairs ``intrinsic_cov_edge.parquet`` (provided by Aaron
-Roodman) are in ``notebooks/``.  The
+Roodman) are in ``notebooks/``, with ``fam_region_residuals.csv``, derived
+from the products of his study.  The
 Python package (``lsst.sitcom.tn177``) is an empty placeholder.
 
 For further context, see `ts_ofc <https://github.com/lsst-ts/ts_ofc>`_ and

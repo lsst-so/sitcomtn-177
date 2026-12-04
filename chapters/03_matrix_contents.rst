@@ -172,9 +172,10 @@ plane is out of focus:
 The file ``intrinsic_cov_edge.parquet`` (provided by Aaron Roodman; in
 ``notebooks/``) holds this covariance for the i band with the rotator within
 3 degrees of 0: 24,199 donut pairs, the same 21 Zernikes as the matrices of
-this technote, in µm² in the OCS frame.  The file does not record the visits
-or the version of the processing; the note describes FAM visits of March
-2026 fitted with Danish.
+this technote, in µm² in the OCS frame.  It is the output of the build
+``d12-A_50_34_i`` of that study for this rotator bin: 37 visits of 15--17
+March 2026 (programme BLOCK-T614 triplets, elevation 65--75 degrees), fitted
+with Danish 1.2.0 (``ts_wep`` 17.6.1).
 
 The two covariances are different in kind:
 
@@ -196,7 +197,7 @@ The two covariances are different in kind:
      - 21 × 21: one sensor position, nothing between corners
    * - Data
      - Corner sensors, 540 visits, October--November 2025
-     - FAM exposures, 24,199 donut pairs
+     - FAM exposures, 37 visits, 24,199 donut pairs, March 2026
 
 The FAM matrix is therefore compared with the diagonal blocks of the
 all-visits matrix (the Zernikes of one corner sensor).  For the noise, the
@@ -282,7 +283,7 @@ covariance with the same Zernike at the other three corners.
      - +0.76
 
 A per-visit value of a corner sensor is an average over the donuts of that
-sensor.  Noise that is independent from one donut to the next would
+sensor (the number of donuts per sensor is not in the Zernike table).  Noise that is independent from one donut to the next would
 therefore be smaller in the corner-sensor matrix than in the FAM matrix.
 For Z4--Z15 it is larger, so most of the visit-to-visit variation of a
 corner sensor is common to its donuts.  The FAM matrix leaves out, by
@@ -291,9 +292,64 @@ The two data sets also differ in epoch, in exposure mode and possibly in the
 wavefront estimation (not recorded for the stability data), so the
 differences cannot be assigned to one cause.
 
-The FAM matrix describes one sensor position and says nothing about the
-noise shared between corners.  The same study also computes a covariance
-over visits of FAM donuts pooled at four corner positions (84 × 84), which
-would allow comparing that part too; it was not available for this technote.
-How either matrix performs in the state estimate is part of the validation
-study.
+FAM Donuts at Four Positions of the Field Edge
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The FAM matrix above describes one position.  To look at the noise shared
+between positions, the same per-donut residual was rebuilt from the products
+of the build and reduced, for each visit, to its median over the donut pairs
+in four regions of the field edge 90 degrees apart: one vector of Zernikes
+per region and visit, as the four corner sensors give.  The corner sensors
+are on the diagonals of the focal plane, where FAM has no donuts, so the
+regions are on the field axes, at field radius 1.60--1.725 degrees and 7.5
+degrees wide in azimuth (the regions of the ``wfs_mimic`` step of the same
+study).  Neighbouring regions are 2.4 degrees apart and opposite ones 3.3
+degrees, against 2.4 and 3.4 degrees for the corner sensors.
+
+The table ``notebooks/fam_region_residuals.csv`` holds these medians for the
+five rotator angles of the build taken in March 2026: 191 visits on four
+nights (15, 16, 17 and 24 March), with 13 donut pairs per region on median.
+The rebuilt residual reproduces ``intrinsic_cov_edge.parquet`` to rounding
+in each of the five rotator bins.
+
+.. figure:: /_static/C08_sensor_vs_fam_region_between_positions.png
+   :alt: Correlation of the same Zernike between two positions, corner sensors and FAM regions
+   :width: 100%
+
+   Correlation of the same Zernike between two positions over the visits:
+   the corner sensors (this technote, all visits) and the FAM regions.
+   Top: neighbours, 2.4 degrees apart.  Bottom: across the field.
+
+1. **Size of the noise.**  One visit of a FAM region has 157 nm of noise
+   (21 Zernikes in quadrature), against 375 nm for one visit of a corner
+   sensor and 237 nm for a single FAM donut pair.  The corner sensors are
+   2 to 4 times noisier than the FAM regions for Z4--Z15; the two agree
+   within about 20 % for Z16--Z19 and Z23--Z25.  The median of 13 donut
+   pairs is at most 2 times less noisy than a single pair, where noise
+   independent between pairs would give about 2.9: most of the residual of a
+   donut pair is shared with the other pairs of its region.
+
+2. **Sharing between positions.**  Both data sets share noise between
+   positions, in different Zernikes.  The corner sensors share Z4--Z6, Z9,
+   Z10, Z12, Z13, Z15, Z18, Z19 and Z25 (0.3 to 0.55).  The FAM regions
+   share Z4 (0.57 and 0.72), Z11 (0.59 and 0.47), Z22 (0.99) and Z23--Z26
+   (0.2 to 0.75).  For Z5, Z7--Z10 and Z15--Z19 the FAM regions share
+   nothing or are anti-correlated (-0.33 and -0.41 across the field for Z9
+   and Z10).  Averaged over the Zernikes: 0.29 and 0.26 for the corner
+   sensors, 0.18 and 0.12 for the FAM regions.
+
+3. **Night-to-night changes.**  Part of what the FAM regions share changes
+   from night to night: the Z22 residual, averaged over the four regions,
+   is -56, +38, +3 and +7 nm on the four nights.
+
+The two data sets do not define noise the same way.  In the stability
+blocks, noise is everything that changes from one visit to the next around a
+straight line.  In the FAM residual, the part of each visit that the optics
+could produce is fitted and removed first.  A change that is common to the
+field and that the optics could produce is therefore noise in the first and
+optical state in the second, which is consistent with the corner sensors
+having more noise in Z4--Z15 and sharing Z5, Z6, Z9, Z10 and Z15 between
+corners while the FAM regions do not.  Neither data set tells whether that
+shared part is the atmosphere of one exposure or a change of the optics.
+Which definition the state estimator should be given, and how either matrix
+performs in it, is part of the validation study.

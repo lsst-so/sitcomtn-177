@@ -20,7 +20,10 @@ Summary
    pairs.**  Three couplings between Zernikes of the same azimuthal order
    are the same in both.  The corner-sensor noise per visit is up to 2.6
    times larger for Z4--Z15, and the correlations that involve Z11, Z14,
-   Z22 and Z26 differ.
+   Z22 and Z26 differ.  The same donuts pooled at four positions of the
+   field edge share noise between positions in other Zernikes than the
+   corner sensors do; that residual has the correctable part of each visit
+   removed, so the two do not define noise the same way.
 
 5. **Two matrices are provided.**  One from all visits and one restricted to
    donut blur <= 1.25 arcsec at an elevation of 60 degrees (357 visits).
@@ -39,8 +42,10 @@ Future Work
   the current wavefront pipeline; more visits also allow narrower condition
   bins.
 
-- **Comparison between corners with FAM data**: with the covariance over
-  visits of FAM donuts pooled at the four corner positions.
+- **What counts as noise**: the stability residual keeps the visit-to-visit
+  changes shared by the corners that the FAM residual removes as optical
+  state.  Which of the two the state estimator should be given is to be
+  settled in the validation.
 
 - **Record the provenance**: Butler collection and pipeline version of the
   Zernikes, stored with the cache.
